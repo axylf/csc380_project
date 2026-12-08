@@ -1,4 +1,4 @@
-# To run: perform: 
+# The run commands are: 
 # python -m pip install streamlit (if needed)
 # python -m streamlit run app.py
 import streamlit as st
@@ -39,10 +39,6 @@ def decode(cipher_text: str, cipher_key: str) -> str:
         print("Res: ", res)
     return res
 
-
-
-print(encode("BISCUIT", "keyy"))
-
 # convert every input to uppercase
 def to_uppercase():
     for key in st.session_state.keys():
@@ -53,7 +49,7 @@ st.title("Multialphabetic Vigenere Cipher")
 st.header("Encode a string below:")
 
 encode_plain_text = st.text_input("Provide string to encode:", key="in1", on_change=to_uppercase)
-encode_key = st.text_input("Pick the key for the cipher string:", key="in2", on_change=to_uppercase)
+encode_key = st.text_input("Pick the key:", key="in2", on_change=to_uppercase)
 
 if encode_plain_text:
     st.write(f"The encoded result is: **{encode(encode_plain_text, encode_key)}**")
@@ -64,7 +60,7 @@ else:
 st.header("Decode a string below:")
 
 decode_plain_text = st.text_input("Provide string to decode:", key="in3", on_change=to_uppercase)
-decode_key = st.text_input("Pick the key for the cipher string:", key="in4", on_change=to_uppercase)
+decode_key = st.text_input("Pick the key:", key="in4", on_change=to_uppercase)
 
 if decode_plain_text:
     st.write(f"The decoded result is: **{decode(decode_plain_text, decode_key)}**")
