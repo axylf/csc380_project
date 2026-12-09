@@ -14,29 +14,40 @@ def encode(plain_text: str, cipher_key: str) -> str:
     
     res = ""
     plain_text = plain_text.upper()
-    cipher_key = cipher_key.upper()
+    cipher_key = "".join(c for c in cipher_key.upper() if c.isalpha())
+    if not cipher_key:
+        return plain_text
+
     cipher_keylen = len(cipher_key)
-    for i, char in enumerate(plain_text):
-        res += chr(((ord(char) % ord('A')) + (ord(cipher_key[i % cipher_keylen]) % ord('A'))) % 26 + ord('A')) 
-        print("Cipher at: ", cipher_key[i % cipher_keylen])
-        print("Res: ", res)
+    k = 0 # advances only on letters, ignores spaces
+
+    for char in plain_text:
+        if not char.isalpha():
+            res += char # keep spaces and punctuation
+            continue
+        shift = ord(cipher_key[k % cipher_keylen]) - ord('A')
+        res += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))
+        k += 1
     return res
 
 def decode(cipher_text: str, cipher_key: str) -> str:
-    # edge cases:
+    #edge cases
     if not cipher_text:
         return ""
+    cipher_text = cipher_text.upper()
+    cipher_key = "".join(c for c in cipher_key.upper() if c.isalpha())
     if not cipher_key:
         return cipher_text
-    
-    res = ""
-    cipher_text = cipher_text.upper()
-    cipher_key = cipher_key.upper()
     cipher_keylen = len(cipher_key)
-    for i, char in enumerate(cipher_text):
-        res += chr(((ord(char) % ord('A')) - (ord(cipher_key[i % cipher_keylen]) % ord('A'))) % 26 + ord('A')) 
-        print("Cipher at: ", cipher_key[i % cipher_keylen])
-        print("Res: ", res)
+    res = ""
+    k = 0
+    for char in cipher_text:
+        if not char.isalpha():
+            res += char
+            continue
+        shift = ord(cipher_key[k % cipher_keylen]) - ord('A')
+        res += chr((ord(char) - ord('A') - shift) % 26 + ord('A'))
+        k += 1
     return res
 
 # convert every input to uppercase
